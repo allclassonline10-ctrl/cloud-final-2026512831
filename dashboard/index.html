@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENSECLOUD | S02 Oyster Mushroom Farm</title>
+<script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+
+:root{
+ --page:#f3f6fb;--ink:#17283f;--muted:#66778d;--line:#e1e8f0;--white:#fff;
+ --teal:#087f8c;--teal-soft:#e2f5f5;--blue:#4776e6;--blue-soft:#eaf0ff;
+ --violet:#7956c8;--violet-soft:#f0ebff;--green:#14845d;--green-soft:#e4f6ed;
+ --amber:#a96508;--amber-soft:#fff2d9;--red:#bf403b;--red-soft:#ffebea;
+ --shadow:0 8px 24px rgba(36,57,91,.075)
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 0%,rgba(229,245,244,.72) 0,transparent 30%),radial-gradient(circle at 98% 5%,rgba(233,237,255,.70) 0,transparent 28%),linear-gradient(rgba(243,246,251,.43),rgba(243,246,251,.53)),url("./assets/oyster-mushroom-bg.jpg") center center/cover fixed no-repeat;color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:25px 25px 34px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:23px;padding:17px 20px;background:linear-gradient(105deg,#163e58,#146f79 62%,#328c91);border-radius:18px;color:#fff;box-shadow:0 12px 28px rgba(22,78,97,.18)}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:45px;height:45px;border-radius:14px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:23px;color:white}
+h1{font-size:21px;letter-spacing:.45px;margin:0;font-weight:820}
+.sub{color:#d4edf0;font-size:12px;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);border-radius:99px;padding:8px 12px;font-size:11px;color:#f1fbfb}
+.dot{width:7px;height:7px;border-radius:50%;background:#c1cbd1}
+.dot.online{background:#6df0b5;box-shadow:0 0 0 3px rgba(109,240,181,.18)}
+.dot.wait{background:#ffd06b}.dot.off{background:#ff8e87}
+main{display:grid;gap:16px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 10px}
+.section-head h2{font-size:15px;margin:0;font-weight:780;color:#1d344e}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card,.panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.metric{padding:16px 17px;min-height:128px;position:relative;overflow:hidden}
+.metric:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent,var(--teal))}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:680}
+.metric-icon{width:36px;height:36px;border-radius:11px;background:var(--icon-bg,var(--teal-soft));color:var(--accent,var(--teal));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(35,70,100,.045)}.metric-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.metric:nth-child(1){--accent:var(--blue);--icon-bg:var(--blue-soft)}
+.metric:nth-child(2){--accent:var(--teal);--icon-bg:var(--teal-soft)}
+.metric:nth-child(3){--accent:var(--violet);--icon-bg:var(--violet-soft)}
+.metric:nth-child(4){--accent:#d18a21;--icon-bg:#fff4df}
+.value{font-size:30px;font-weight:820;letter-spacing:-.9px;margin:10px 0 0;color:#1b3048}
+.unit{font-size:13px;color:var(--muted);font-weight:600}
+.metric-foot{font-size:11px;color:var(--muted);margin-top:4px}.trend-chip{display:inline-flex;align-items:center;gap:6px;font-weight:750;border-radius:8px;padding:4px 8px;background:#f0f4f8;color:#52657b}.trend-chip.up{background:#e5f6ed;color:#147a55}.trend-chip.down{background:#fff1df;color:#a66508}.trend-chip.steady{background:#edf2f8;color:#52657b}.trend-arrow{font-size:16px;line-height:1}
+.status-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:13px}
+.status-card{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,#fff,#f7fbff);border-left:4px solid var(--status-color,var(--amber))}
+.status-label{font-size:11px;color:var(--muted);font-weight:680}
+.status-value{font-size:25px;font-weight:850;margin:3px 0;color:#1d344e}
+.status-note{font-size:11px;color:var(--muted)}
+.status-badge{border-radius:9px;padding:8px 12px;font-size:11px;font-weight:820;white-space:nowrap}
+.good{background:var(--green-soft);color:var(--green)}
+.dry{background:var(--amber-soft);color:var(--amber)}
+.sat{background:var(--red-soft);color:var(--red)}
+.alert-card{padding:16px 19px}
+.alert-card h3{font-size:13px;margin:0 0 8px;font-weight:780;color:#213951}
+.alert-line{display:flex;align-items:center;gap:9px;font-size:11px;color:#53677d;margin:6px 0}.alert-line.alert-active{color:#a8322d;font-weight:760}.alert-line.alert-clear{color:#16845d}.alert-icon{font-size:14px;flex:0 0 24px}
+.alert-icon{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#f0f4fa}
+
+.lower{display:grid;grid-template-columns:1.22fr 1fr;gap:13px}
+.panel{padding:17px 18px;min-width:0}
+.panel h2{font-size:13px;margin:0;font-weight:780;color:#213951}
+.panel .hint{font-size:11px;color:var(--muted);margin-top:2px}
+.chart-wrap{height:230px;margin-top:12px}
+.table-wrap{overflow:auto;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+th{text-align:left;color:#708198;font-weight:720;padding:8px 7px;border-bottom:1px solid var(--line);background:#f7f9fd}
+td{padding:9px 7px;border-bottom:1px solid #edf1f6;color:#34495f}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;border-radius:6px;padding:4px 7px;font-size:9px;font-weight:820}
+.tag.good{background:var(--green-soft);color:var(--green)}
+.tag.dry{background:var(--amber-soft);color:var(--amber)}
+.tag.sat{background:var(--red-soft);color:var(--red)}
+.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#73839a;font-size:10px;padding:0 2px}
+#error{display:none;border:1px solid #edc7c3;background:#fff3f1;color:#963b35;padding:10px 13px;border-radius:10px;font-size:11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.status-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{padding:14px 11px 24px}header{align-items:flex-start;flex-direction:column;padding:15px}.grid{gap:8px}.metric{padding:12px;min-height:110px}.value{font-size:24px}.status-card{align-items:flex-start;flex-direction:column}.panel{padding:14px}.chart-wrap{height:210px}.rules{grid-template-columns:1fr}}
+
+
+.history-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
+.history-controls label{display:grid;gap:5px;color:#66778d;font-size:11px;font-weight:700}
+.history-controls input{border:1px solid #d8e1eb;border-radius:9px;padding:9px 10px;color:#17283f;background:#fff;font:inherit;min-width:150px}
+.history-controls button{border:0;border-radius:9px;padding:10px 16px;background:#146f79;color:#fff;font-weight:750;cursor:pointer}
+.history-controls button:disabled{opacity:.55;cursor:wait}
+#historyMessage{min-height:18px}
+@media(max-width:560px){.history-controls{align-items:stretch}.history-controls label,.history-controls input,.history-controls button{width:100%}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">✿</div><div><h1>SENSECLOUD</h1><div class="sub">S02 · Oyster Mushroom Farm Monitoring</div></div></div>
+  <div class="header-right">
+    <span class="pill"><span id="apiDot" class="dot wait"></span><span id="apiText">Loading readings</span></span>
+    <span class="pill"><span id="liveDot" class="dot wait"></span><span id="liveText">Connecting live</span></span>
+  </div>
+</header>
+<main>
+  <div id="error"></div>
+  <section>
+    <div class="section-head"><div><h2>Current environment</h2><p>Latest telemetry from device s02-2026512831</p></div><div class="sub" id="updatedAt">Waiting for first reading</div></div>
+    <div class="grid">
+      <article class="card metric"><div class="metric-top"><span>Temperature</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.7V5a3 3 0 0 0-6 0v9.7a5 5 0 1 0 6 0Z"/><path d="M11 11v7"/><path d="M8 5h2"/></svg></span></div><div class="value" id="temperature">— <span class="unit">°C</span></div><div class="metric-foot" id="tempFoot">Latest sensor value</div></article>
+      <article class="card metric"><div class="metric-top"><span>Relative humidity</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2S6.5 10 6.5 14a5.5 5.5 0 0 0 11 0c0-4-5.5-10.8-5.5-10.8Z"/><path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2"/></svg></span></div><div class="value" id="humidity">— <span class="unit">%</span></div><div class="metric-foot">Air moisture level</div></article>
+      <article class="card metric"><div class="metric-top"><span>Absolute humidity</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18h10.1a3.7 3.7 0 0 0 .4-7.4 5.8 5.8 0 0 0-11.1-1.2A4.3 4.3 0 0 0 7.2 18Z"/><path d="M9 21v-1.5M15 21v-1.5"/></svg></span></div><div class="value" id="absHumidity">— <span class="unit">g/m³</span></div><div class="metric-foot" id="trend">Trend: —</div></article>
+      <article class="card metric"><div class="metric-top"><span>Messages received</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5v2"/><path d="M8.5 15a5 5 0 0 1 7 0"/><path d="M5.5 12a9.2 9.2 0 0 1 13 0"/><path d="M2.8 9a13 13 0 0 1 18.4 0"/><circle cx="12" cy="18" r="1"/></svg></span></div><div class="value" id="messageCount">—</div><div class="metric-foot" id="deviceId">Device: s02-2026512831</div></article>
+    </div>
+  </section>
+  <section class="status-layout">
+    <article class="card status-card"><div><div class="status-label">S02 cultivation environment status</div><div class="status-value" id="statusText">Waiting for data</div><div class="status-note" id="statusNote">Status is calculated from absolute humidity.</div></div><span class="status-badge dry" id="statusBadge">NO DATA</span></article>
+    <article class="card alert-card"><h3>Environmental alerts</h3><div class="alert-line" id="temperatureAlertRow"><span class="alert-icon">🌡️</span><span id="temperatureAlert">Temperature: No alert</span></div><div class="alert-line" id="humidityAlertRow"><span class="alert-icon">💧</span><span id="humidityAlert">Relative humidity: No alert</span></div></article>
+  </section>
+  <section class="lower">
+    <article class="panel"><h2>Absolute humidity trend</h2><div class="hint">Recent readings · g/m³ · arrow changes when difference exceeds 0.3</div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></article>
+    <article class="panel"><h2>Recent sensor readings</h2><div class="hint">Latest readings returned by the API and live feed</div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Temp</th><th>RH</th><th>Abs. H</th><th>Status</th></tr></thead><tbody id="readingsBody"><tr><td colspan="5">Waiting for readings…</td></tr></tbody></table></div></article>
+  </section>
+  <section class="panel" id="historyPanel">
+    <div class="section-head"><div><h2>Historical absolute humidity · C3 Extension</h2><p>Select a date range to query Cosmos DB through the getHistory API.</p></div><span class="status-badge good" id="historyCount">Ready</span></div>
+    <div class="history-controls">
+      <label>From <input type="date" id="historyFrom"></label>
+      <label>To <input type="date" id="historyTo"></label>
+      <button type="button" id="loadHistoryBtn">Load history</button>
+    </div>
+    <div class="hint" id="historyMessage" role="status">Choose a date range and load historical readings.</div>
+    <div class="chart-wrap"><canvas id="historyChart"></canvas></div>
+  </section>
+  <div class="footer"><span>Scenario S02 · Device: s02-2026512831</span><span id="lastSource">Data source: Azure Functions API + Azure SignalR</span></div>
+</main>
+</div>
+<script>
+const API_BASE = "https://dht22func1-hcb0hrc9e8fch8cf.koreacentral-01.azurewebsites.net";
+const READINGS_URL = `${API_BASE}/api/readings`;
+const HISTORY_URL = `${API_BASE}/api/getHistory`;
+const NEGOTIATE_URL = `${API_BASE}/api/negotiate`;
+const DEVICE_ID = "s02-2026512831";
+const HUB_EVENT = "newReading";
+let readings = [];
+let chart;
+let lastAbsHumidity = null;
+let isLoadingReadings = false;
+let reconnectTimer = null;
+
+const $ = id => document.getElementById(id);
+function statusFor(abs) {
+  if (abs < 12) return {name:"TOO DRY", cls:"dry", note:"Absolute humidity is below 12 g/m³."};
+  if (abs < 18) return {name:"GOOD", cls:"good", note:"Absolute humidity is within the S02 good range (12 to <18 g/m³)."};
+  return {name:"SATURATED", cls:"sat", note:"Absolute humidity is 18 g/m³ or higher."};
+}
+function timeLabel(value) {
+  if (!value) return "—";
+  const d = new Date(value);
+  return isNaN(d) ? "—" : d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+function setConnection(kind, text) {
+  const dot = $(kind+"Dot"); dot.className = "dot " + (kind==="live" ? (text==="Live"?"online":text==="Reconnecting"?"wait":"off") : (text==="API connected"?"online":"off"));
+  $(kind+"Text").textContent = text;
+}
+function showError(message) {
+  const el = $("error"); el.style.display = "block"; el.textContent = message;
+}
+function clearError() { $("error").style.display = "none"; }
+function calculateAbsoluteHumidity(temperature, humidity) {
+  const raw = (6.112 * Math.exp((17.67 * temperature) / (temperature + 243.5)) * humidity * 2.1674) / (273.15 + temperature);
+  return Number(raw.toFixed(2));
+}
+function normalize(item) {
+  if (!item || typeof item !== "object") return null;
+  if (item.data && typeof item.data === "object") item = item.data;
+  if (item.reading && typeof item.reading === "object") item = item.reading;
+  if (Array.isArray(item)) return null;
+  if (item.scenario && item.scenario !== "S02") return null;
+  if (item.deviceId && item.deviceId !== DEVICE_ID) return null;
+  const temp = Number(item.temperature), rh = Number(item.humidity);
+  if (![temp,rh].every(Number.isFinite) || temp <= -243.5 || rh < 0 || rh > 100) return null;
+  // Derive AH from the professor's S02 formula so incorrect/stale stored values cannot distort the chart.
+  const ah = calculateAbsoluteHumidity(temp, rh);
+  if (!Number.isFinite(ah)) return null;
+  return {...item, temperature:temp, humidity:rh, absHumidity:ah, highTemp:temp > 30, humidityAlert:rh < 80};
+}
+function readingKey(item) {
+  // Cosmos DB and SignalR now carry the SAME stable document ID.
+  // Prefer that shared ID so API records (which may omit deviceTimestamp)
+  // and SignalR events are merged into one dashboard row.
+  if (item.id !== undefined && item.id !== null && item.id !== "") {
+    return `id:${item.id}`;
+  }
+  // Fallback for older records that do not contain an ID.
+  const deviceTimestamp = item.deviceTimestamp ?? item.timestamp;
+  if (deviceTimestamp !== undefined && deviceTimestamp !== null && deviceTimestamp !== "") {
+    return `${item.deviceId || DEVICE_ID}|${item.scenario || "S02"}|ts:${deviceTimestamp}`;
+  }
+  if (item.receivedAt) return `received:${item.receivedAt}`;
+  return `fallback:${item.deviceId || DEVICE_ID}|${item.temperature}|${item.humidity}|${item.absHumidity}`;
+}
+function dedupeReadings(items) {
+  const unique = new Map();
+  for (const item of items) {
+    const key = readingKey(item);
+    const previous = unique.get(key);
+    if (!previous || new Date(item.receivedAt || 0) >= new Date(previous.receivedAt || 0)) {
+      unique.set(key, item);
+    }
+  }
+  return Array.from(unique.values());
+}
+function upsertReading(raw) {
+  const item = normalize(raw); if (!item) return;
+  readings = dedupeReadings([item, ...readings])
+    .sort((a,b) => new Date(b.receivedAt || 0) - new Date(a.receivedAt || 0))
+    .slice(0,20);
+  render();
+}
+function render() {
+  if (!readings.length) return;
+  const latest = readings[0], st = statusFor(latest.absHumidity);
+  $("temperature").innerHTML = `${latest.temperature.toFixed(1)} <span class="unit">°C</span>`;
+  $("humidity").innerHTML = `${latest.humidity.toFixed(1)} <span class="unit">%</span>`;
+  $("absHumidity").innerHTML = `${latest.absHumidity.toFixed(2)} <span class="unit">g/m³</span>`;
+  $("messageCount").textContent = latest.msgCount ?? "—";
+  $("deviceId").textContent = `Device: ${latest.deviceId || DEVICE_ID}`;
+  $("updatedAt").textContent = `Updated ${timeLabel(latest.receivedAt)}`;
+  $("statusText").textContent = st.name;
+  $("statusNote").textContent = st.note;
+  $("statusBadge").textContent = st.name;
+  $("statusBadge").className = `status-badge ${st.cls}`;
+  const highTemperature = latest.temperature > 30;
+  const lowHumidity = latest.humidity < 80;
+  $("tempFoot").textContent = highTemperature ? "ALERT · Above 30°C threshold" : "Latest sensor reading";
+  $("temperatureAlert").textContent = highTemperature ? `ALERT · High temperature is ${latest.temperature.toFixed(1)}°C (above 30°C).` : `No alert · Temperature is ${latest.temperature.toFixed(1)}°C (30°C or below).`;
+  $("temperatureAlertRow").className = `alert-line ${highTemperature ? "alert-active" : "alert-clear"}`;
+  $("humidityAlert").textContent = lowHumidity ? `ALERT · Relative humidity is ${latest.humidity.toFixed(1)}% (below 80%).` : `No alert · Relative humidity is ${latest.humidity.toFixed(1)}% (80% or above).`;
+  $("humidityAlertRow").className = `alert-line ${lowHumidity ? "alert-active" : "alert-clear"}`;
+  if (readings.length > 1) {
+    const diff = latest.absHumidity - readings[1].absHumidity;
+    const direction = diff > 0.3 ? "up" : diff < -0.3 ? "down" : "steady";
+    const arrow = direction === "up" ? "↑" : direction === "down" ? "↓" : "→";
+    const label = direction === "up" ? "Rising" : direction === "down" ? "Falling" : "Stable";
+    $("trend").innerHTML = `<span class="trend-chip ${direction}"><span class="trend-arrow">${arrow}</span>${label} · ${diff > 0 ? "+" : ""}${diff.toFixed(2)} g/m³</span>`;
+  } else $("trend").innerHTML = `<span class="trend-chip steady">→ Waiting for previous reading</span>`;
+  $("readingsBody").innerHTML = readings.slice(0,10).map(r => {
+    const s = statusFor(r.absHumidity);
+    return `<tr><td>${timeLabel(r.receivedAt)}</td><td>${r.temperature.toFixed(1)}°</td><td>${r.humidity.toFixed(1)}%</td><td>${r.absHumidity.toFixed(2)}</td><td><span class="tag ${s.cls}">${s.name}</span></td></tr>`;
+  }).join("");
+  updateChart();
+}
+function updateChart() {
+  const ordered = [...readings].reverse();
+  const labels = ordered.map(r => timeLabel(r.receivedAt));
+  const values = ordered.map(r => Number(r.absHumidity.toFixed(2)));
+  if (!chart) {
+    chart = new Chart($("trendChart"), {type:"line",data:{labels,datasets:[{label:"Absolute humidity",data:values,borderColor:"#16866a",backgroundColor:"rgba(22,134,106,.10)",fill:true,tension:.3,pointRadius:3,pointHoverRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:6}},y:{beginAtZero:true,suggestedMax:20,title:{display:true,text:"g/m³"}}}}});
+  } else { chart.data.labels=labels; chart.data.datasets[0].data=values; chart.update("none"); }
+}
+async function loadInitialReadings() {
+  if (isLoadingReadings) return;
+  isLoadingReadings = true;
+  try {
+    const response = await fetch(READINGS_URL, {method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
+    if (!response.ok) throw new Error(`Readings API returned HTTP ${response.status}`);
+    const result = await response.json();
+    const list = Array.isArray(result) ? result : (result.readings || []);
+    const incoming = list.map(normalize).filter(Boolean);
+    readings = dedupeReadings([...readings, ...incoming])
+      .sort((a,b)=>new Date(b.receivedAt||0)-new Date(a.receivedAt||0))
+      .slice(0,20);
+    setConnection("api","API connected");
+    if (readings.length) { render(); clearError(); }
+    else showError("The API connected, but it returned no S02 readings for this device.");
+  } catch (e) {
+    setConnection("api","API error");
+    showError(`Could not load readings from Azure Functions: ${e.message}. Check Function App CORS and availability.`);
+  } finally {
+    isLoadingReadings = false;
+  }
+}
+function scheduleSignalRReconnect() {
+  if (reconnectTimer) clearTimeout(reconnectTimer);
+  reconnectTimer = setTimeout(() => {
+    reconnectTimer = null;
+    connectSignalR();
+  }, 5000);
+}
+async function connectSignalR() {
+  try {
+    if (!window.signalR) throw new Error("SignalR client library did not load. Check internet access.");
+    const n = await fetch(NEGOTIATE_URL, {method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
+    if (!n.ok) throw new Error(`Negotiate endpoint returned HTTP ${n.status}`);
+    const info = await n.json();
+    if (!info.url || !info.accessToken) throw new Error("Negotiate response is missing url or accessToken.");
+    const getFreshAccessToken = async () => {
+      const freshResponse = await fetch(NEGOTIATE_URL, {method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
+      if (!freshResponse.ok) throw new Error(`Token refresh failed with HTTP ${freshResponse.status}`);
+      const freshInfo = await freshResponse.json();
+      if (!freshInfo.accessToken) throw new Error("Negotiate response did not include an access token.");
+      return freshInfo.accessToken;
+    };
+    const connection = new signalR.HubConnectionBuilder()
+      .withUrl(info.url, {accessTokenFactory: getFreshAccessToken})
+      .withAutomaticReconnect([0,2000,5000,10000,20000])
+      .configureLogging(signalR.LogLevel.Warning)
+      .build();
+    connection.on(HUB_EVENT, payload => {
+      const incoming = Array.isArray(payload) ? payload : payload;
+      upsertReading(incoming);
+      $("lastSource").textContent = "Data source: Azure SignalR live event";
+    });
+    connection.onreconnecting(() => setConnection("live","Reconnecting"));
+    connection.onreconnected(() => { setConnection("live","Live"); clearError(); });
+    connection.onclose(() => { setConnection("live","Disconnected"); scheduleSignalRReconnect(); });
+    await connection.start();
+    if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+    setConnection("live","Live");
+  } catch (e) {
+    setConnection("live","Disconnected");
+    showError(`Live connection failed: ${e.message}. The API may still load historical readings; check the negotiate Function, SignalR settings and CORS.`);
+    scheduleSignalRReconnect();
+  }
+}
+let historyChart;
+function setDefaultHistoryDates() {
+  const today = new Date();
+  const from = new Date(today); from.setDate(from.getDate() - 7);
+  const isoDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  $("historyFrom").value = isoDate(from);
+  $("historyTo").value = isoDate(today);
+}
+async function loadHistory() {
+  const fromValue = $("historyFrom").value;
+  const toValue = $("historyTo").value;
+  if (!fromValue || !toValue) { $("historyMessage").textContent = "Please select both dates."; return; }
+  const fromDate = new Date(`${fromValue}T00:00:00`);
+  const toDate = new Date(`${toValue}T23:59:59`);
+  if (Number.isNaN(fromDate.getTime()) || Number.isNaN(toDate.getTime()) || fromDate >= toDate) {
+    $("historyMessage").textContent = "Invalid date range. The start date must be earlier than the end date."; return;
+  }
+  const button = $("loadHistoryBtn"); button.disabled = true; button.textContent = "Loading…";
+  $("historyMessage").textContent = "Querying historical readings…";
+  try {
+    const from = Math.floor(fromDate.getTime()/1000);
+    const to = Math.floor(toDate.getTime()/1000);
+    const response = await fetch(`${HISTORY_URL}/${from}/${to}`, {cache:"no-store",headers:{"Accept":"application/json"}});
+    if (!response.ok) throw new Error(`History API returned HTTP ${response.status}`);
+    const payload = await response.json();
+    const rows = dedupeReadings((payload.readings || []).map(normalize).filter(Boolean))
+      .sort((a,b)=>new Date(a.receivedAt)-new Date(b.receivedAt));
+    $("historyCount").textContent = `${rows.length} readings`;
+    $("historyMessage").textContent = rows.length ? `Showing ${rows.length} readings from ${new Date(payload.from).toLocaleString()} to ${new Date(payload.to).toLocaleString()}.` : "No S02 readings were found in this date range.";
+    const labels = rows.map(r => new Date(r.receivedAt).toLocaleString());
+    const values = rows.map(r => r.absHumidity);
+    if (!historyChart) {
+      historyChart = new Chart($("historyChart"), {type:"line",data:{labels,datasets:[{label:"Absolute humidity (g/m³)",data:values,borderColor:"#4776e6",backgroundColor:"rgba(71,118,230,.12)",fill:true,tension:.25,pointRadius:3,pointHoverRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true,title:{display:true,text:"Absolute humidity (g/m³)"}}}}});
+    } else { historyChart.data.labels=labels; historyChart.data.datasets[0].data=values; historyChart.update(); }
+  } catch (error) {
+    $("historyCount").textContent = "Error";
+    $("historyMessage").textContent = `Could not load history: ${error.message}. Check that getHistory is deployed and CORS allows this dashboard.`;
+  } finally { button.disabled = false; button.textContent = "Load history"; }
+}
+
+(async function start() {
+  setDefaultHistoryDates();
+  $("loadHistoryBtn").addEventListener("click", loadHistory);
+  await loadInitialReadings();
+  await loadHistory();
+  await connectSignalR();
+  // Refresh the API periodically as a fallback while SignalR is reconnecting.
+  setInterval(loadInitialReadings, 15000);
+})();
+</script>
+</body>
+</html>
