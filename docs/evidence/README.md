@@ -34,3 +34,17 @@ The user supplied a genuine Azure Portal overview/run-history screenshot for Log
 - Run history list displays multiple `Succeeded` entries.
 
 This supports the Logic App resource overview, tags, and existence of successful recent runs. It does **not** show the details of a specific run, prove the failed run's cause, or prove receipt of an email. Keep the original screenshot as supplementary evidence; the image itself has not been committed to this repository by this documentation update.
+
+## Additional Logic App run-details screenshot received — 14 December 2026
+
+A genuine Azure Logic App run-history designer screenshot was supplied for `hot-temp-alert`.
+
+Visible evidence:
+- Selected run: Dec 14, 2026, 11:02:26 PM (portal local display time).
+- Overall run status: **Succeeded**.
+- Duration: **2.21 seconds**.
+- Trigger `When an HTTP request is received`: green check (succeeded).
+- Action `Send an email (V2)`: green check (succeeded).
+- The run-history list also shows multiple other green successful entries.
+
+This is direct evidence that the selected Logic App execution completed both the HTTP request trigger and Outlook email action successfully. The screenshot does not expose the email body/recipient or the recipient's inbox, so retain a separate received-email screenshot as item 07. The screenshot itself has not been uploaded into this repository by this documentation update.
