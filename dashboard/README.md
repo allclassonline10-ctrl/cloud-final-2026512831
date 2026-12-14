@@ -1,22 +1,30 @@
 # SENSECLOUD S02 Dashboard
 
-## Main source
-- `index.html` — committed dashboard frontend. It calls Azure Functions readings/history APIs and SignalR negotiation, renders current metrics/status/trend, and includes the C3 historical chart.
+## Files
+- `index.html` — dashboard UI, Azure API polling, SignalR updates, duplicate-reading handling, and the C3 history chart.
+- `serve_dashboard.py` — local HTTP server fixed to port 8000 with no-cache headers.
+- `START_DASHBOARD.command` — macOS launcher; starts the server and opens `http://localhost:8000/`.
+- `STOP_DASHBOARD.command` — stops this package's local server.
+- `assets/oyster-mushroom-bg.jpg` — required background image referenced by the dashboard.
 
-## Required companion files from the supplied package
-The HTML references `./assets/oyster-mushroom-bg.jpg`. The original package also includes:
-- `assets/oyster-mushroom-bg.jpg`
-- `serve_dashboard.py`
-- `START_DASHBOARD.command`
-- `STOP_DASHBOARD.command`
+## Run on macOS
+1. Download or clone the complete repository.
+2. Ensure `assets/oyster-mushroom-bg.jpg` is present beside the dashboard files.
+3. Double-click `START_DASHBOARD.command`.
+4. The launcher opens exactly `http://localhost:8000/`.
+5. Do not use another port, `127.0.0.1`, or VS Code Live Server; the Azure Function App CORS configuration expects this origin.
+6. If macOS blocks the command, right-click it, choose Open, and confirm.
 
-These companion binary/script files are not yet present in this GitHub folder. Do not treat the dashboard package as fully portable from GitHub until they are added.
+If port 8000 is occupied, close the other local server and run the launcher again. It deliberately does not choose another port.
 
-## Run
-Keep `index.html`, the complete `assets/` folder, server script and launcher scripts together. On macOS use the supplied launcher and open exactly `http://localhost:8000/`. Do not switch to another port or use VS Code Go Live; the deployed Function App CORS setup was configured for this origin.
+To stop the server, double-click `STOP_DASHBOARD.command`.
+
+## API
+The existing Azure Functions API base URL is preserved:
+`https://dht22func1-hcb0hrc9e8fch8cf.koreacentral-01.azurewebsites.net`
 
 ## Security
-No device primary key, SAS token or connection string belongs in browser-side code.
+Do not commit device keys, SAS tokens, connection strings, Function keys, or other credentials. Runtime log and PID files are generated locally and must not be committed.
 
 ## Verification
-The supplied local browser screenshot showed API connected, SignalR Live, current S02 readings, environment status, trend chart and C3 history chart. This is evidence of the local dashboard session only; it does not independently verify every Azure service.
+The supplied local browser screenshot showed API connected, SignalR Live, current S02 readings, environment status, trend chart and C3 history chart. This verifies the shown local dashboard session only; it does not independently verify every Azure service.
