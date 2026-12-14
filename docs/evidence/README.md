@@ -66,3 +66,13 @@ Visible details:
 **Important sender-authentication caveat:** Gmail displayed a yellow warning: it could not verify the message and cautioned that it appeared to be sent from the recipient's account. This screenshot proves the alert message arrived in the inbox and its contents match the configured S02 alert, but it does not establish SPF/DKIM/DMARC alignment or rule out sender-authentication problems. Do not click links or treat the warning as harmless without checking the message's “Show original” authentication results and the Outlook connector sender configuration.
 
 The screenshot itself is supporting evidence supplied in the conversation; it has not been uploaded into this repository by this documentation update.
+
+## Follow-up Gmail inbox screenshot — same S02 alert, 14 December 2026
+
+A second screenshot of the same received message was supplied. It again shows:
+- Subject: `[S02] Mushroom ALERT: 48.7 C, 51 %`
+- Sender display: `Md Nazmul Hoque via outlook.com`
+- Device `s02-2026512831`, temperature `48.7 C`, humidity `51 %`, KST `2026-12-14 23:02:25`.
+- The yellow sender-warning banner from the earlier screenshot is not visible in this follow-up view.
+
+This is a clearer inbox-content capture, but the absence of the banner in this screenshot does not prove SPF/DKIM/DMARC passed. Sender authentication remains unverified until Gmail “Show original” displays the authentication results. The image itself has not been uploaded to this repository by this documentation update.
