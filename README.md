@@ -124,7 +124,8 @@ Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys,
 - [x] README, architecture diagram, S02 formula/status bands and C3 description are present.
 - [x] Repository renamed to `cloud-final-2026512831`.
 - [ ] Add actual Logic App workflow JSON exported from the Azure Logic App Code view; do not fabricate it or include connection secrets.
-- [ ] Add dashboard companion assets and launch scripts from the supplied dashboard package.
+- [x] Add dashboard server and macOS launch/stop scripts from the supplied dashboard package.
+- [ ] Add the original `dashboard/assets/oyster-mushroom-bg.jpg` background image (the binary asset is still pending upload).
 - [ ] Add the 10 genuine evidence screenshots listed in `docs/evidence/README.md`.
 - [ ] Add resource inventory values, exact three resolved problems, and a working demo-video link.
 - [ ] Verify both test vectors, the email subject format, and absence of secrets in repository files and commit history.
