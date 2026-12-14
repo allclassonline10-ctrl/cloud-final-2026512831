@@ -8,7 +8,7 @@ This guide separates repository work from evidence that must be captured from th
 2. Open **Logic app designer** (or **Code view**, depending on the portal layout).
 3. Copy/export the workflow definition JSON.
 4. Before committing, remove any credentials, connection secrets, SAS tokens, or secure parameter values. Keep connector references/connection resource IDs only if they are not secret.
-5. Save as `logicapp/hot-temp-alert.workflow.json`.
+5. Save as `logicapp/workflow-definition.json` (already committed from the JSON supplied in chat).
 6. Reopen the JSON and confirm it parses. Do not replace it with a hand-written approximation.
 
 ## 2. Capture the 10 genuine screenshots
