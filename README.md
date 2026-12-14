@@ -139,6 +139,9 @@ The final submission checklist and five-minute recording plan are maintained sep
 - [Five-minute demo recording plan](docs/final-demo-script.md)
 - [S02 formula and test-vector calculations](docs/s02-test-vectors.md)
 - [Required evidence list](docs/evidence/README.md)
+- [Google Classroom fast-track evidence guide](docs/google-classroom-fast-track.md)
+- [Azure resource inventory](docs/azure-resource-inventory.md)
+- [Repository secret-audit record](docs/secret-audit.md)
 
 The two S02 expected values have been independently recalculated from the scenario formula (18°C / 90% RH = 13.82 g/m³, GOOD; 15°C / 60% RH = 7.69 g/m³, TOO DRY). This mathematical check is not a substitute for running both vectors through the deployed Azure Function and capturing the Cosmos DB results.
 
