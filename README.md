@@ -130,3 +130,16 @@ Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys,
 - [ ] Add resource inventory values, exact three resolved problems, and a working demo-video link.
 - [ ] Verify both test vectors, the email subject format, and absence of secrets in repository files and commit history.
 - [ ] Submit the correctly named repository URL and required artifacts through the course LMS.
+
+## Final submission preparation
+
+The final submission checklist and five-minute recording plan are maintained separately:
+
+- [Final submission readiness checklist](docs/final-submission-checklist.md)
+- [Five-minute demo recording plan](docs/final-demo-script.md)
+- [S02 formula and test-vector calculations](docs/s02-test-vectors.md)
+- [Required evidence list](docs/evidence/README.md)
+
+The two S02 expected values have been independently recalculated from the scenario formula (18°C / 90% RH = 13.82 g/m³, GOOD; 15°C / 60% RH = 7.69 g/m³, TOO DRY). This mathematical check is not a substitute for running both vectors through the deployed Azure Function and capturing the Cosmos DB results.
+
+**Submission status:** the repository structure and documentation are prepared, but the project is not yet ready to claim as fully submitted. The actual Logic App workflow export, genuine required evidence screenshots, deployed test-vector proof, exact Azure resource inventory details, and a working demo-video link remain outstanding. Complete those items before LMS submission.
