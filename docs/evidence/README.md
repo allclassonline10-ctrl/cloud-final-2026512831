@@ -48,3 +48,21 @@ Visible evidence:
 - The run-history list also shows multiple other green successful entries.
 
 This is direct evidence that the selected Logic App execution completed both the HTTP request trigger and Outlook email action successfully. The screenshot does not expose the email body/recipient or the recipient's inbox, so retain a separate received-email screenshot as item 07. The screenshot itself has not been uploaded into this repository by this documentation update.
+
+## Actual Logic App alert email received — 14 December 2026
+
+A genuine Gmail inbox screenshot was supplied showing the received S02 alert email.
+
+Visible details:
+- Subject: `[S02] Mushroom ALERT: 48.7 C, 51 %`
+- Sender display: `Md Nazmul Hoque via outlook.com`
+- Device: `s02-2026512831`
+- Scenario/body heading: `S02 Mushroom Farm Alert`
+- Temperature: `48.7 C`
+- Humidity: `51 %`
+- Time (KST) in message: `2026-12-14 23:02:25`
+- Body says the telemetry matched the configured Event Grid alert filter and directs the reader to the dashboard.
+
+**Important sender-authentication caveat:** Gmail displayed a yellow warning: it could not verify the message and cautioned that it appeared to be sent from the recipient's account. This screenshot proves the alert message arrived in the inbox and its contents match the configured S02 alert, but it does not establish SPF/DKIM/DMARC alignment or rule out sender-authentication problems. Do not click links or treat the warning as harmless without checking the message's “Show original” authentication results and the Outlook connector sender configuration.
+
+The screenshot itself is supporting evidence supplied in the conversation; it has not been uploaded into this repository by this documentation update.
