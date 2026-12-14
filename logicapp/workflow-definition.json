@@ -1,0 +1,155 @@
+{
+    "definition": {
+        "metadata": {
+            "notes": {}
+        },
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "triggers": {
+            "When_an_HTTP_request_is_received": {
+                "type": "Request",
+                "kind": "Http",
+                "inputs": {
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "topic": {
+                                    "type": "string"
+                                },
+                                "subject": {
+                                    "type": "string"
+                                },
+                                "eventType": {
+                                    "type": "string"
+                                },
+                                "eventTime": {
+                                    "type": "string"
+                                },
+                                "data": {
+                                    "type": "object",
+                                    "properties": {
+                                        "body": {
+                                            "type": "object",
+                                            "properties": {
+                                                "deviceId": {
+                                                    "type": "string"
+                                                },
+                                                "scenario": {
+                                                    "type": "string"
+                                                },
+                                                "temperature": {
+                                                    "type": "number"
+                                                },
+                                                "humidity": {
+                                                    "type": "number"
+                                                },
+                                                "msgCount": {
+                                                    "type": "integer"
+                                                },
+                                                "timestamp": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        },
+                                        "properties": {
+                                            "type": "object",
+                                            "properties": {}
+                                        },
+                                        "systemProperties": {
+                                            "type": "object",
+                                            "properties": {
+                                                "iothub-content-type": {
+                                                    "type": "string"
+                                                },
+                                                "iothub-content-encoding": {
+                                                    "type": "string"
+                                                },
+                                                "iothub-connection-device-id": {
+                                                    "type": "string"
+                                                },
+                                                "iothub-connection-auth-method": {
+                                                    "type": "string"
+                                                },
+                                                "iothub-connection-auth-generation-id": {
+                                                    "type": "string"
+                                                },
+                                                "iothub-enqueuedtime": {
+                                                    "type": "string"
+                                                },
+                                                "iothub-message-source": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "dataVersion": {
+                                    "type": "string"
+                                },
+                                "metadataVersion": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "topic",
+                                "subject",
+                                "eventType",
+                                "eventTime",
+                                "data",
+                                "dataVersion",
+                                "metadataVersion"
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "actions": {
+            "Send_an_email_(V2)": {
+                "runAfter": {},
+                "type": "ApiConnection",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['outlook']['connectionId']"
+                        }
+                    },
+                    "method": "post",
+                    "body": {
+                        "To": "mnnazmulhoque818@gmail.com",
+                        "Subject": "@\nconcat('[S02] Mushroom ALERT: ', string(first(triggerBody())?['data']?['body']?['temperature']), ' C, ', string(first(triggerBody())?['data']?['body']?['humidity']), ' %')\n",
+                        "Body": "<p class=\"editor-paragraph\"><b><strong class=\"editor-text-bold\">🔥 S02 Mushroom Farm Alert</strong></b></p><p class=\"editor-paragraph\">Device: @{first(triggerBody())?['data']?['body']?['deviceId']}<br>Temperature: @{first(triggerBody())?['data']?['body']?['temperature']} C<br>Humidity: @{first(triggerBody())?['data']?['body']?['humidity']} %<br>Time (KST): @{convertTimeZone(first(triggerBody())?['eventTime'], 'UTC', 'Korea Standard Time', 'yyyy-MM-dd HH:mm:ss')}</p><p class=\"editor-paragraph\">The device telemetry matched the configured Event Grid alert filter. Check the dashboard for live readings.</p>",
+                        "Importance": "High"
+                    },
+                    "path": "/v2/Mail"
+                }
+            }
+        },
+        "outputs": {},
+        "parameters": {
+            "$connections": {
+                "type": "Object",
+                "defaultValue": {}
+            }
+        }
+    },
+    "parameters": {
+        "$connections": {
+            "type": "Object",
+            "value": {
+                "outlook": {
+                    "id": "/subscriptions/67c5916f-f133-4cbb-97fe-895c2e341974/providers/Microsoft.Web/locations/koreacentral/managedApis/outlook",
+                    "connectionId": "/subscriptions/67c5916f-f133-4cbb-97fe-895c2e341974/resourceGroups/nazmul-iot/providers/Microsoft.Web/connections/outlook",
+                    "connectionName": "outlook",
+                    "connectionProperties": {}
+                }
+            }
+        }
+    }
+}
