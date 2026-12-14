@@ -1,0 +1,53 @@
+# Final submission checklist — SenseCloud S02
+
+This checklist follows the Cloud Computing Final Project brief. Check an item only after the real artifact or test has been completed.
+
+## Repository structure
+
+- [x] Repository exists with required name: `cloud-final-2026512831`.
+- [x] `firmware/sketch.ino`, `firmware/diagram.json`, library list and Wokwi project reference exist.
+- [x] Function source and `function.json` files exist for processTelemetry, getReadings, getHistory, broadcastReading and negotiate.
+- [x] Dashboard HTML, local server launcher, stop script and background asset exist.
+- [x] `.gitignore` excludes local settings, environment files, node_modules and common private-key/certificate files.
+- [x] README and architecture documentation exist.
+- [ ] Export the actual Logic App workflow definition to `logicapp/` with no credentials.
+- [ ] Add genuine evidence screenshots to `docs/evidence/`.
+- [ ] Add the working demo-video URL to README.
+
+## Scenario S02
+
+- [x] Device ID in project documentation: `s02-2026512831`.
+- [x] Scenario field: `S02`.
+- [x] Required interval documented: 45 seconds.
+- [x] Absolute-humidity formula and status bands documented.
+- [x] Both expected test-vector results independently recalculated: 13.82 GOOD and 7.69 TOO DRY.
+- [ ] Execute both test vectors against the deployed Azure Function and save Cosmos DB evidence.
+- [ ] Demonstrate the status colour and trend-arrow widget in the live dashboard.
+
+## Required evidence — 10 screenshots
+
+- [ ] 01 — Wokwi serial monitor showing genuine telemetry sends.
+- [ ] 02 — IoT Hub Overview/Metrics showing messages received.
+- [ ] 03 — Blob Storage container showing archived raw telemetry.
+- [ ] 04 — Cosmos DB Data Explorer showing an S02 document with absHumidity and status.
+- [ ] 05 — Function log stream showing processTelemetry executing.
+- [ ] 06 — Dashboard showing live data, status colour and S02 trend-arrow widget.
+- [ ] 07 — Actual received Logic App email with exact S02 subject format.
+- [ ] 08 — Actual received Azure Monitor silent-device alert email.
+- [ ] 09 — C3 history API and chart working for a selected date range.
+- [ ] 10 — Cost Management showing remaining Azure credit.
+
+## README information still requiring portal/user confirmation
+
+- [ ] Exact tier/plan and region for each Azure resource.
+- [ ] Confirm both tags on every project resource: `course=cloud-final`, `scenario=S02`.
+- [ ] Record at least three genuine problems, their exact fixes and proof. Do not invent fixes.
+- [ ] Add the actual Logic App workflow export and demo-video link.
+- [ ] Verify no credentials in current files or Git history; a default-branch code search alone is not a complete history audit.
+
+## Final hand-in
+
+- [ ] Open the repository URL in a private browser window.
+- [ ] Open the demo-video URL in a private browser window.
+- [ ] Submit the repository URL and required artifacts through the course LMS.
+- [ ] Keep the Azure resources running until the defense has been graded.
