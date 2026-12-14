@@ -10,7 +10,7 @@ This checklist follows the Cloud Computing Final Project brief. Check an item on
 - [x] Dashboard HTML, local server launcher, stop script and background asset exist.
 - [x] `.gitignore` excludes local settings, environment files, node_modules and common private-key/certificate files.
 - [x] README and architecture documentation exist.
-- [ ] Export the actual Logic App workflow definition to `logicapp/` with no credentials.
+- [x] Add the supplied Logic App workflow definition to `logicapp/workflow-definition.json` (HTTP trigger + Outlook email action; Event Grid filter and successful email still require separate proof).
 - [ ] Add genuine evidence screenshots to `docs/evidence/`.
 - [ ] Add the working demo-video URL to README.
 
@@ -32,14 +32,14 @@ This checklist follows the Cloud Computing Final Project brief. Check an item on
 - [ ] 04 — Cosmos DB Data Explorer showing an S02 document with absHumidity and status.
 - [ ] 05 — Function log stream showing processTelemetry executing.
 - [ ] 06 — Dashboard showing live data, status colour and S02 trend-arrow widget.
-- [ ] 07 — Actual received Logic App email with exact S02 subject format.
+- [ ] 07 — Actual received Logic App email with exact S02 subject format. (Portal overview/run-history screenshot received: 49 successful, 1 failed in last 24 hours; not proof of email receipt.)
 - [ ] 08 — Actual received Azure Monitor silent-device alert email.
 - [ ] 09 — C3 history API and chart working for a selected date range.
 - [ ] 10 — Cost Management showing remaining Azure credit.
 
 ## README information still requiring portal/user confirmation
 
-- [ ] Exact tier/plan and region for each Azure resource.
+- [ ] Exact tier/plan and region for each Azure resource. (hot-temp-alert verified: Consumption Logic App, Korea Central.)
 - [ ] Confirm both tags on every project resource: `course=cloud-final`, `scenario=S02`.
 - [ ] Record at least three genuine problems, their exact fixes and proof. Do not invent fixes.
 - [ ] Add the actual Logic App workflow export and demo-video link.
