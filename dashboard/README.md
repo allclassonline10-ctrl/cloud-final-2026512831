@@ -1,22 +1,22 @@
 # SENSECLOUD S02 Dashboard
 
-This folder contains the supplied local dashboard package.
+## Main source
+- `index.html` — committed dashboard frontend. It calls Azure Functions readings/history APIs and SignalR negotiation, renders current metrics/status/trend, and includes the C3 historical chart.
 
-## Files
-- `index.html`: dashboard UI, Azure Functions API polling, SignalR live updates, duplicate-reading display handling, and C3 history chart.
-- `serve_dashboard.py`: local static server bound to port 8000.
-- `START_DASHBOARD.command`: macOS launcher.
-- `STOP_DASHBOARD.command`: macOS stop script.
-- `assets/oyster-mushroom-bg.jpg`: dashboard background image.
+## Required companion files from the supplied package
+The HTML references `./assets/oyster-mushroom-bg.jpg`. The original package also includes:
+- `assets/oyster-mushroom-bg.jpg`
+- `serve_dashboard.py`
+- `START_DASHBOARD.command`
+- `STOP_DASHBOARD.command`
 
-## Run on macOS
-1. Extract the original dashboard ZIP.
-2. Keep all package files and the `assets` folder together.
-3. Double-click `START_DASHBOARD.command`.
-4. Use exactly `http://localhost:8000/`; the existing Azure Function CORS configuration expects this origin.
+These companion binary/script files are not yet present in this GitHub folder. Do not treat the dashboard package as fully portable from GitHub until they are added.
 
-## Connected services
-The dashboard calls the existing Azure Functions endpoints for readings, history, and SignalR negotiation. It contains no IoT Hub device key. Do not add secrets or connection strings to browser code.
+## Run
+Keep `index.html`, the complete `assets/` folder, server script and launcher scripts together. On macOS use the supplied launcher and open exactly `http://localhost:8000/`. Do not switch to another port or use VS Code Go Live; the deployed Function App CORS setup was configured for this origin.
+
+## Security
+No device primary key, SAS token or connection string belongs in browser-side code.
 
 ## Verification
-Check the API indicator, live SignalR indicator, latest sensor values, and C3 history query in the browser. A local package inspection does not itself prove the deployed Azure endpoints are currently responding.
+The supplied local browser screenshot showed API connected, SignalR Live, current S02 readings, environment status, trend chart and C3 history chart. This is evidence of the local dashboard session only; it does not independently verify every Azure service.
