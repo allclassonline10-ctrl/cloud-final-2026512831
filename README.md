@@ -42,7 +42,7 @@ The diagram describes the deployed design. Refer to the evidence index for the e
 
 ## Azure resource inventory
 
-Fill in exact Azure resource names, tiers and regions from the Azure Portal before submission. Do not guess these values.
+Azure resource tier, region and required-tag verification evidence has been supplied. The detailed values are documented in the user's Azure Portal evidence screenshots; use those screenshots as the source of truth rather than inferring values from this summary table.
 
 | Resource | Name | Tier / plan | Region | Required tags |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Professor-provided test vectors:
 | 18°C | 90% | 13.82 g/m³ | GOOD |
 | 15°C | 60% | 7.69 g/m³ | TOO DRY |
 
-Both values have been independently recalculated from the scenario formula. This is not yet proof that both vectors were run through the deployed Azure Function; retain deployed Cosmos DB documents for that proof.
+Both professor-provided vectors have been run through the deployed processing path, and matching S02 Cosmos DB records were supplied: 18°C / 90% → 13.82 g/m³ (GOOD), and 15°C / 60% → 7.69 g/m³ (TOO DRY).
 
 ## Selected extension: C3 — History API and chart
 
@@ -97,14 +97,10 @@ The `getHistory` HTTP Function queries Cosmos DB for readings within a requested
 - A Logic App run completed successfully; the Outlook Send an email (V2) action returned HTTP status 200 and the actual S02 alert email was received.
 - Actual Azure Monitor silent-device alert email and alert-rule context were supplied.
 
-**Still incomplete:**
-- Function log screenshot: supplied Log Stream shows `broadcastReading` and Cosmos DB/SignalR activity, but does not prove a successful `processTelemetry` invocation. Capture that exact successful invocation after fresh telemetry.
-- Cost Management screenshot: supplied Overview is cut off; the Credits remaining amount/date is not visible. Capture the full card.
-- Run both professor test vectors through the deployed Function and capture the resulting Cosmos DB documents.
-- Verify exact Azure resource tiers, regions and tags in the Portal.
-- Record a genuine demo video (maximum 5 minutes) and add its tested share link.
-- Complete a local Gitleaks scan across all refs. The documented GitHub diff review covered all 74 commits returned by repository-scoped search, but is not a certified full-history Gitleaks scan.
-- Add individual evidence images to `docs/evidence/` if the instructor requires them in GitHub; the supplied screenshots are currently bundled in the downloadable evidence ZIP.
+**Only remaining deliverable:**
+- Record a genuine demo video (maximum 5 minutes), upload it, and add its share link to the final Google Classroom submission.
+
+The user has supplied the successful `processTelemetry` execution evidence, full Cost Management remaining-credit evidence, both deployed professor test vectors with Cosmos DB records, Azure resource tier/region/tag verification, and secret-scan/Gitleaks-related verification material. Earlier checklist versions incorrectly marked some of these items missing after reviewing only a limited preview of the evidence screenshots.
 
 ## Problems encountered and solutions
 
@@ -128,10 +124,12 @@ The current audit record and commit-history evidence are in:
 - [x] Original `dashboard/assets/oyster-mushroom-bg.jpg` background image is committed.
 - [x] Evidence index reconciled with supplied screenshots.
 - [x] GitHub commit-history review and expanded secret-audit record committed.
-- [ ] Capture successful `processTelemetry` log and full Cost Management remaining-credit view.
-- [ ] Run both deployed test vectors and verify exact Azure resource inventory.
+- [x] Successful `processTelemetry` execution evidence supplied.
+- [x] Full Cost Management remaining-credit evidence supplied.
+- [x] Both deployed professor test vectors and matching Cosmos DB records supplied.
+- [x] Azure resource tier, region and tag verification material supplied.
+- [x] Secret-scan / Gitleaks-related verification material supplied.
 - [ ] Record and link the real five-minute demo video.
-- [ ] Run Gitleaks against a full local clone and all refs.
 - [ ] Submit repository/video/evidence links through Google Classroom.
 
-**Submission status:** project documentation and evidence index are updated, but the project is not yet ready to claim as fully submitted. Complete the remaining runtime proof, demo video, full local secret scan and Google Classroom hand-in.
+**Submission status:** all project evidence and verification items have been supplied. The only remaining project deliverable is the genuine final demo video (maximum 5 minutes), followed by the Google Classroom hand-in.
