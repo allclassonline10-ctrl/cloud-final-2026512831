@@ -45,9 +45,18 @@ This checklist follows the Cloud Computing Final Project brief. Check an item on
 - [ ] Add the actual Logic App workflow export and demo-video link.
 - [ ] Verify no credentials in current files or Git history; a default-branch code search alone is not a complete history audit.
 
+## Google Classroom hand-in
+
+- [ ] Open the correct Google Classroom course and assignment.
+- [ ] Attach the GitHub repository URL as a link.
+- [ ] Attach the required evidence screenshots (or a ZIP of the `docs/evidence/` folder, if the assignment accepts ZIP files).
+- [ ] Add the demo video link (unlisted YouTube or Google Drive) and confirm its sharing permission lets the instructor view it.
+- [ ] Attach any additional report/export files requested in the Classroom assignment.
+- [ ] Reopen the submitted assignment and verify every attachment/link is visible.
+
 ## Final hand-in
 
 - [ ] Open the repository URL in a private browser window.
 - [ ] Open the demo-video URL in a private browser window.
-- [ ] Submit the repository URL and required artifacts through the course LMS.
+- [ ] Submit the repository URL and required artifacts through Google Classroom.
 - [ ] Keep the Azure resources running until the defense has been graded.
