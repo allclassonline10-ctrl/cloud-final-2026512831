@@ -1,16 +1,20 @@
-# Required Evidence (10 screenshots)
+# Required Evidence — Professor's exact 10 items
 
-Save genuine screenshots in this folder. Do not use mockups.
+Save genuine screenshots in this folder. Do not create mockups or label a configuration screenshot as proof of a successful email delivery. Blur every key, connection string and token.
 
-1. Wokwi circuit showing ESP32-S3 and DHT22 wiring.
-2. Wokwi Serial Monitor showing IoT Hub connected and S02 telemetry.
-3. IoT Hub device identity for `s02-2026512831` (hide keys).
-4. IoT Hub message routing configuration for Blob archive.
-5. Blob container showing archived raw telemetry files.
-6. Azure Function `processTelemetry` successful invocation and Cosmos DB output.
-7. Cosmos DB container showing S02 documents including `absHumidity` and status.
-8. Dashboard showing API/SignalR live, metrics, status and trend chart.
-9. Event Grid / Logic App successful humidity-below-80 email run (hide email addresses/secrets).
-10. Azure Monitor alert rule and a verified silent-device alert state.
+1. **Wokwi serial monitor:** messages being sent by `s02-2026512831`; show the 45-second interval and successful IoT Hub connection.
+2. **IoT Hub Overview or Metrics:** messages received by the Hub.
+3. **Blob Storage:** container with archived raw telemetry files.
+4. **Cosmos DB Data Explorer:** one S02 document showing `absHumidity` and `status`.
+5. **Function log stream:** `processTelemetry` running successfully.
+6. **Dashboard:** live data, the status colour, and the S02 absolute-humidity trend-arrow widget.
+7. **Logic App alert email:** received email with subject format `[S02] Mushroom ALERT: <temperature> C, <humidity> %`.
+8. **Azure Monitor silent-device email:** received notification for the 15-minute silent-device condition.
+9. **C3 extension working:** historical date-range API/chart showing absolute-humidity readings.
+10. **Cost Management:** remaining Azure for Students credit.
 
-Add the actual screenshots here before LMS submission.
+## Current material shown in chat
+
+Azure Portal screenshots currently available in the conversation show Blob Storage containers/raw telemetry, Cosmos DB S02 records, successful Logic App run history and Outlook action output (HTTP 200), Event Grid humidity filter, and the updated Azure Monitor silent-device rule/action group.
+
+These screenshots still need to be uploaded as image files into this folder. They do not replace missing evidence items above. In particular, an Outlook connector HTTP 200 result is not the same as a screenshot of the received email, and an alert-rule configuration is not proof that the silent-device email was received.
