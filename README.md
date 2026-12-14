@@ -122,7 +122,7 @@ Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys,
 
 - [x] Required top-level folders and Function source files are present.
 - [x] README, architecture diagram, S02 formula/status bands and C3 description are present.
-- [ ] Rename this repository to `cloud-final-2026512831` (the current GitHub repository is still named `my-project`).
+- [x] Repository renamed to `cloud-final-2026512831`.
 - [ ] Add actual Logic App workflow JSON exported from the Azure Logic App Code view; do not fabricate it or include connection secrets.
 - [ ] Add dashboard companion assets and launch scripts from the supplied dashboard package.
 - [ ] Add the 10 genuine evidence screenshots listed in `docs/evidence/README.md`.
