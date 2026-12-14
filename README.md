@@ -1,60 +1,131 @@
 # SenseCloud — Scenario S02
 
+**Student:** Hoque MD Nazmul  
 **Student ID:** 2026512831  
-**Customer:** Oyster Mushroom Farm  
+**Scenario:** S02 — Oyster Mushroom Farm  
 **Device ID:** `s02-2026512831`  
-**Scenario:** `S02`  
 **Telemetry interval:** 45 seconds  
 **Required repository name:** `cloud-final-2026512831`
 
-## Required architecture
-ESP32-S3 + DHT22 (Wokwi) → MQTT/TLS → Azure IoT Hub → Blob raw archive and Event Hub-triggered Azure Function → Cosmos DB → HTTP API/CORS + Azure SignalR → live dashboard. Event Grid routes the humidity event to a Logic App email alert. Azure Monitor must alert when the device is silent for 15 minutes.
+## Project overview
 
-## S02 metric
-Absolute humidity is stored as `absHumidity` in g/m³, rounded to two decimal places. Status bands:
-- `TOO DRY`: below 12 g/m³
-- `GOOD`: 12 to below 18 g/m³
-- `SATURATED`: 18 g/m³ or higher
+SenseCloud monitors temperature and relative humidity in an oyster mushroom fruiting room. The ESP32-S3 with DHT22 sends JSON telemetry through MQTT/TLS to Azure IoT Hub. IoT Hub routes raw messages to Blob Storage and its built-in events endpoint triggers the processing Function. The Function derives absolute humidity, assigns a status, and stores each reading in Cosmos DB. HTTP Functions expose current and historical readings; Azure SignalR updates the dashboard live.
 
-Humidity email alert threshold: relative humidity below 80%.
+Alerts:
+- Event Grid advanced filter: `data.body.humidity` NumberLessThan `80`, routed to the Logic App email workflow.
+- Azure Monitor silent-device rule: telemetry message count less than 1 over a 15-minute lookback, checked every minute; the email action group is attached.
 
-## Selected extension
-C3 — historical readings API and date-range absolute-humidity chart.
+## Architecture and data flow
 
-## Repository layout
-- `firmware/` — Wokwi ESP32-S3 + DHT22 project
-- `functions/processTelemetry/` — telemetry processing
-- `functions/getReadings/` — latest readings API
-- `functions/getHistory/` — C3 historical API
-- `functions/negotiate/` — SignalR negotiation
-- `functions/broadcastReading/` — Cosmos DB change-feed broadcast
-- `dashboard/` — web dashboard
-- `logicapp/` — Logic App workflow export (not yet supplied)
-- `docs/evidence/` — required evidence screenshots (not yet supplied)
+```mermaid
+flowchart LR
+  D[Wokwi ESP32-S3 + DHT22] -->|MQTT/TLS, every 45 s| I[Azure IoT Hub]
+  I -->|Raw message route| B[Azure Blob Storage]
+  I -->|Built-in events endpoint| F[processTelemetry Function]
+  F -->|Derived telemetry| C[(Azure Cosmos DB)]
+  C --> R[getReadings HTTP Function]
+  C --> H[getHistory HTTP Function — C3]
+  C -->|Change feed| S[broadcastReading Function]
+  N[negotiate Function] --> SG[Azure SignalR]
+  S --> SG
+  R --> UI[Dashboard]
+  H --> UI
+  SG --> UI
+  I -->|Device Telemetry Event Grid| E[Event Grid]
+  E -->|humidity < 80%| L[Logic App]
+  L --> M[Outlook email]
+  AM[Azure Monitor silent-device alert] -. monitors .-> I
+  AM --> AG[Email Action Group]
+```
+
+The diagram describes the deployed design. Refer to the evidence folder and verification notes below for what has actually been demonstrated.
+
+## Azure resource inventory
+
+Fill in the exact Azure resource names, tiers and regions from the Azure Portal before submission. Do not guess these values.
+
+| Resource | Name | Tier / plan | Region | Required tags |
+|---|---|---|---|---|
+| IoT Hub | `nazmul-iot87` | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
+| Storage account | `nazmuliot87` | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
+| Cosmos DB account | `nazmul87-cosmos-db` | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
+| Function App | Verify in Portal | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
+| SignalR Service | Verify in Portal | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
+| Logic App | `hot-temp-alert` | Consumption / verify | Korea Central / verify | `course=cloud-final`, `scenario=S02` |
+| Azure Monitor alert | `S02-Silent-Device-Alert` | Metric alert | Global | `course=cloud-final`, `scenario=S02` |
+
+## S02 metric, status and test vectors
+
+The derived metric is absolute humidity, stored in Cosmos DB as `absHumidity` in g/m³ and rounded to two decimal places:
+
+```
+absHumidity =
+(6.112 × exp((17.67 × T) / (T + 243.5)) × RH × 2.1674)
+ / (273.15 + T)
+```
+
+Here, T is temperature in °C and RH is relative humidity in percent.
+
+| Absolute humidity | Status |
+|---|---|
+| Below 12 g/m³ | `TOO DRY` |
+| 12 to below 18 g/m³ | `GOOD` |
+| 18 g/m³ or higher | `SATURATED` |
+
+Professor-provided test vectors:
+
+| Temperature | Relative humidity | Expected absolute humidity | Expected status |
+|---:|---:|---:|---|
+| 18°C | 90% | 13.82 g/m³ | GOOD |
+| 15°C | 60% | 7.69 g/m³ | TOO DRY |
+
+Run both vectors against the deployed Function and capture the resulting Cosmos DB documents before marking the test as passed.
+
+## Selected extension: C3 — History API and chart
+
+The `getHistory` HTTP Function queries Cosmos DB for readings within a requested time range. The dashboard displays the historical `absHumidity` values as a line chart and lets the user select the range. This was selected because it makes it possible to review humidity trends over time rather than relying only on the latest reading.
+
+## Verification status (14 December 2026)
+
+**Verified from the screenshots and run output supplied for this project:**
+- Cosmos DB Data Explorer contains S02 documents for device `s02-2026512831`, including `temperature`, `humidity`, `absHumidity`, `status`, `humidityAlert`, and timestamps.
+- A Logic App run completed successfully. The Outlook Send an email (V2) action returned HTTP status 200 for the S02 alert message.
+- Event Grid subscription `hot-temp-to-logicapp` is configured for Device Telemetry events with advanced filter `data.body.humidity` NumberLessThan `80`.
+- Azure Monitor alert rule `S02-Silent-Device-Alert` was successfully updated. It checks telemetry messages sent less than 1 over a 15-minute lookback, every minute, and has the `S02-Silent-Device-Email` action group attached.
+- Blob Storage container list and raw telemetry folder contents were shown in the supplied Azure Portal screenshots.
+
+**Still needs genuine evidence / final verification:**
+- Wokwi Serial Monitor screenshot showing messages sent and one persistent MQTT connection.
+- IoT Hub Overview or Metrics screenshot showing messages received.
+- Blob archive screenshot saved in `docs/evidence/`.
+- Function log stream screenshot showing `processTelemetry` running.
+- Dashboard screenshot showing live data, status colour and the S02 trend-arrow widget.
+- Actual Logic App alert email received (the HTTP 200 action output confirms the connector accepted the send request, but is not a screenshot of the received email).
+- Actual Azure Monitor silent-device alert email received.
+- C3 extension screenshot showing the historical date-range chart working.
+- Cost Management screenshot showing remaining credit.
+- Both professor-provided test vectors executed against the deployed Function.
+- Exact resource tiers, regions and tags checked against the Azure Portal.
+- Demo video (maximum 5 minutes) uploaded to unlisted YouTube or Google Drive and linked below.
+
+**Demo video:** _Add the real share link here after uploading and testing it in a private browser window._
+
+## Problems encountered and solutions
+
+Only include problems that genuinely occurred and were fixed. Record the exact cause, change and proof for at least three issues before final submission. Do not invent fixes. One confirmed issue from the current evidence is that the Azure Monitor alert rule needed an update; the portal confirmed the update succeeded on 14 December 2026. Add the exact prior misconfiguration and correction after checking the alert's Activity Log.
 
 ## Security
-Never commit IoT Hub device keys, SAS tokens, connection strings, API keys, `local.settings.json`, or other credentials. Use placeholders in source and configure secrets locally/Azure App Settings. Rotate any credential that was previously exposed in a shared project or chat.
 
-## Evidence and submission checklist
-- [ ] Architecture diagram
-- [ ] Azure resource inventory
-- [ ] Absolute-humidity formula, status bands and test vectors
-- [ ] C3 extension explanation
-- [ ] Three problems encountered and their solutions
-- [ ] 10 evidence screenshots
-- [ ] Demo video no longer than 5 minutes
-- [ ] LMS submission of repository URL and required artifacts
+Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys, API keys, `local.settings.json`, or other credentials. Keep secrets in local settings or Azure App Settings. Blur keys, tokens, connection strings and sensitive identifiers in screenshots. Rotate any credential that was exposed publicly.
 
-## Current verification (based on material supplied in this chat)
-- [x] Wokwi serial output shows successful IoT Hub connection and S02 telemetry for the expected device ID.
-- [x] Two telemetry messages were observed with approximately 45 seconds between them.
-- [x] Local dashboard screenshot shows API connected, SignalR live, readings, status, and C3 history chart.
-- [ ] Persistent MQTT connection behavior has not been conclusively verified; serial output showed a new connect message before the second send.
-- [ ] Blob raw archive has not been verified.
-- [ ] Event Grid → Logic App email workflow and humidity-below-80 trigger have not been verified from run history.
-- [ ] 15-minute silent-device Azure Monitor alert has not been verified.
-- [ ] Dashboard source assets and launch scripts still need to be committed alongside `dashboard/index.html`.
-- [ ] Logic App workflow export, architecture diagram, Azure inventory, evidence screenshots, and demo video still need to be added.
+## Submission checklist
 
-## Important
-Do not describe unchecked items as completed. Use Azure Portal run history, Blob container contents, Monitor alert history, and captured evidence to verify each item before submission.
+- [x] Required top-level folders and Function source files are present.
+- [x] README, architecture diagram, S02 formula/status bands and C3 description are present.
+- [ ] Rename this repository to `cloud-final-2026512831` (the current GitHub repository is still named `my-project`).
+- [ ] Add actual Logic App workflow JSON exported from the Azure Logic App Code view; do not fabricate it or include connection secrets.
+- [ ] Add dashboard companion assets and launch scripts from the supplied dashboard package.
+- [ ] Add the 10 genuine evidence screenshots listed in `docs/evidence/README.md`.
+- [ ] Add resource inventory values, exact three resolved problems, and a working demo-video link.
+- [ ] Verify both test vectors, the email subject format, and absence of secrets in repository files and commit history.
+- [ ] Submit the correctly named repository URL and required artifacts through the course LMS.
