@@ -18,3 +18,19 @@ Save genuine screenshots in this folder. Do not create mockups or label a config
 Azure Portal screenshots currently available in the conversation show Blob Storage containers/raw telemetry, Cosmos DB S02 records, successful Logic App run history and Outlook action output (HTTP 200), Event Grid humidity filter, and the updated Azure Monitor silent-device rule/action group.
 
 These screenshots still need to be uploaded as image files into this folder. They do not replace missing evidence items above. In particular, an Outlook connector HTTP 200 result is not the same as a screenshot of the received email, and an alert-rule configuration is not proof that the silent-device email was received.
+
+## Additional Azure Portal screenshot received — 14 December 2026
+
+The user supplied a genuine Azure Portal overview/run-history screenshot for Logic App `hot-temp-alert`. Visible facts:
+
+- Resource group: `nazmul-iot`
+- Region: `Korea Central`
+- Subscription: `Azure for Students`
+- Status: `Enabled`
+- Workflow type: `Stateful`
+- Definition summary: `1 trigger, 1 action`
+- Runs in the last 24 hours: `49 successful, 1 failed`
+- Tags visible: `course=cloud-final`, `scenario=S02`
+- Run history list displays multiple `Succeeded` entries.
+
+This supports the Logic App resource overview, tags, and existence of successful recent runs. It does **not** show the details of a specific run, prove the failed run's cause, or prove receipt of an email. Keep the original screenshot as supplementary evidence; the image itself has not been committed to this repository by this documentation update.
