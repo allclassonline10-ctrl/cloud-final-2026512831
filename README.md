@@ -38,18 +38,18 @@ flowchart LR
   AM --> AG[Email Action Group]
 ```
 
-The diagram describes the deployed design. Refer to the evidence folder and verification notes below for what has actually been demonstrated.
+The diagram describes the deployed design. Refer to the evidence index for the exact runtime proof currently available.
 
 ## Azure resource inventory
 
-Fill in the exact Azure resource names, tiers and regions from the Azure Portal before submission. Do not guess these values.
+Fill in exact Azure resource names, tiers and regions from the Azure Portal before submission. Do not guess these values.
 
 | Resource | Name | Tier / plan | Region | Required tags |
 |---|---|---|---|---|
 | IoT Hub | `nazmul-iot87` | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
 | Storage account | `nazmuliot87` | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
 | Cosmos DB account | `nazmul87-cosmos-db` | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
-| Function App | Verify in Portal | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
+| Function App | `Dht22Func1` | Y1: 0 (from supplied Portal view) | Korea Central | Tags shown: course, scenario |
 | SignalR Service | Verify in Portal | Verify in Portal | Verify in Portal | `course=cloud-final`, `scenario=S02` |
 | Logic App | `hot-temp-alert` | Consumption / verify | Korea Central / verify | `course=cloud-final`, `scenario=S02` |
 | Azure Monitor alert | `S02-Silent-Device-Alert` | Metric alert | Global | `course=cloud-final`, `scenario=S02` |
@@ -79,37 +79,32 @@ Professor-provided test vectors:
 | 18°C | 90% | 13.82 g/m³ | GOOD |
 | 15°C | 60% | 7.69 g/m³ | TOO DRY |
 
-Run both vectors against the deployed Function and capture the resulting Cosmos DB documents before marking the test as passed.
+Both values have been independently recalculated from the scenario formula. This is not yet proof that both vectors were run through the deployed Azure Function; retain deployed Cosmos DB documents for that proof.
 
 ## Selected extension: C3 — History API and chart
 
-The `getHistory` HTTP Function queries Cosmos DB for readings within a requested time range. The dashboard displays the historical `absHumidity` values as a line chart and lets the user select the range. This was selected because it makes it possible to review humidity trends over time rather than relying only on the latest reading.
+The `getHistory` HTTP Function queries Cosmos DB for readings within a requested time range. The dashboard displays historical `absHumidity` values as a line chart and lets the user select the range.
 
-## Verification status (14 December 2026)
+## Verification status — 15 December 2026
 
-**Verified from the screenshots and run output supplied for this project:**
-- Cosmos DB Data Explorer contains S02 documents for device `s02-2026512831`, including `temperature`, `humidity`, `absHumidity`, `status`, `humidityAlert`, and timestamps.
-- A Logic App run completed successfully. The Outlook Send an email (V2) action returned HTTP status 200 for the S02 alert message.
-- Event Grid subscription `hot-temp-to-logicapp` is configured for Device Telemetry events with advanced filter `data.body.humidity` NumberLessThan `80`.
-- Azure Monitor alert rule `S02-Silent-Device-Alert` was successfully updated. It checks telemetry messages sent less than 1 over a 15-minute lookback, every minute, and has the `S02-Silent-Device-Email` action group attached.
-- Blob Storage container list and raw telemetry folder contents were shown in the supplied Azure Portal screenshots.
+**Supplied screenshot/runtime evidence available:**
+- Wokwi Serial Monitor shows the ESP32/DHT22 simulation and telemetry JSON.
+- IoT Hub Metrics shows telemetry messages sent, with a visible total of 56.
+- Blob Storage `raw-telemetry` path shows actual `07.json` and `08.json` blobs (494 B each).
+- Cosmos DB Data Explorer shows S02 documents for device `s02-2026512831`, including temperature, humidity, absHumidity and status.
+- Live dashboard shows API connected, SignalR Live, current readings, status colours, trend indicator and the absolute-humidity trend chart.
+- C3 Historical absolute humidity chart shows a selected date range and 120 readings.
+- A Logic App run completed successfully; the Outlook Send an email (V2) action returned HTTP status 200 and the actual S02 alert email was received.
+- Actual Azure Monitor silent-device alert email and alert-rule context were supplied.
 
-**Still needs genuine evidence / final verification:**
-- Wokwi Serial Monitor screenshot showing actual telemetry sends and connection state.
-- IoT Hub Overview or Metrics screenshot showing messages received.
-- Blob archive screenshot saved in `docs/evidence/`.
-- Function log stream screenshot showing `processTelemetry` running.
-- Dashboard screenshot showing live data, status colour and the S02 trend-arrow widget.
-- Actual Azure Monitor silent-device alert email received.
-- C3 extension screenshot showing the historical date-range chart working.
-- Cost Management screenshot showing remaining credit.
-- Both professor-provided test vectors executed against the deployed Function and confirmed in Cosmos DB.
-- Exact resource tiers, regions and tags checked against the Azure Portal.
-- Demo video (maximum 5 minutes) uploaded to unlisted YouTube or Google Drive and linked below.
-
-**Already evidenced in this conversation:** a successful Logic App run (HTTP trigger and Outlook action succeeded), the received S02 alert email, and Gmail Show original results (SPF PASS, DKIM PASS, DMARC FAIL). The screenshot image files themselves still need to be added to `docs/evidence/`.
-
-**Demo video:** _Add the real share link here after uploading and testing it in a private browser window._
+**Still incomplete:**
+- Function log screenshot: supplied Log Stream shows `broadcastReading` and Cosmos DB/SignalR activity, but does not prove a successful `processTelemetry` invocation. Capture that exact successful invocation after fresh telemetry.
+- Cost Management screenshot: supplied Overview is cut off; the Credits remaining amount/date is not visible. Capture the full card.
+- Run both professor test vectors through the deployed Function and capture the resulting Cosmos DB documents.
+- Verify exact Azure resource tiers, regions and tags in the Portal.
+- Record a genuine demo video (maximum 5 minutes) and add its tested share link.
+- Complete a local Gitleaks scan across all refs. The documented GitHub diff review covered all 74 commits returned by repository-scoped search, but is not a certified full-history Gitleaks scan.
+- Add individual evidence images to `docs/evidence/` if the instructor requires them in GitHub; the supplied screenshots are currently bundled in the downloadable evidence ZIP.
 
 ## Problems encountered and solutions
 
@@ -117,33 +112,26 @@ Only include problems that genuinely occurred and were fixed. Record the exact c
 
 ## Security
 
-Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys, API keys, `local.settings.json`, or other credentials. Keep secrets in local settings or Azure App Settings. Blur keys, tokens, connection strings and sensitive identifiers in screenshots. Rotate any credential that was exposed publicly.
+Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys, API keys, `local.settings.json`, or other credentials. Keep secrets in local settings or Azure App Settings. Blur keys, tokens, connection strings, Function keys and personal identifiers in screenshots. Rotate any credential that was exposed publicly.
+
+The current audit record and commit-history evidence are in:
+- [Repository secret-audit record](docs/secret-audit.md)
+- [GitHub commit-history audit](docs/commit-history-audit.md)
 
 ## Submission checklist
 
 - [x] Required top-level folders and Function source files are present.
 - [x] README, architecture diagram, S02 formula/status bands and C3 description are present.
 - [x] Repository renamed to `cloud-final-2026512831`.
-- [x] Add the supplied Logic App workflow definition at `logicapp/workflow-definition.json` (HTTP request trigger + Outlook email action; Event Grid filter and successful run still need separate evidence).
-- [x] Add dashboard server and macOS launch/stop scripts from the supplied dashboard package.
-- [x] Add the original `dashboard/assets/oyster-mushroom-bg.jpg` background image (verified in the repository and loaded by the running dashboard).
-- [ ] Add the remaining genuine evidence screenshots listed in `docs/evidence/README.md` (the Logic App received-email evidence has been shown in chat; original image file still needs to be added).
-- [ ] Add resource inventory values, exact three resolved problems, and a working demo-video link.
-- [ ] Verify both test vectors against deployed Azure, verify the email subject format, and complete a full-history secret scan.
-- [ ] Submit the correctly named repository URL and required artifacts through Google Classroom.
+- [x] Supplied Logic App workflow definition is committed.
+- [x] Dashboard server and macOS launch/stop scripts are committed.
+- [x] Original `dashboard/assets/oyster-mushroom-bg.jpg` background image is committed.
+- [x] Evidence index reconciled with supplied screenshots.
+- [x] GitHub commit-history review and expanded secret-audit record committed.
+- [ ] Capture successful `processTelemetry` log and full Cost Management remaining-credit view.
+- [ ] Run both deployed test vectors and verify exact Azure resource inventory.
+- [ ] Record and link the real five-minute demo video.
+- [ ] Run Gitleaks against a full local clone and all refs.
+- [ ] Submit repository/video/evidence links through Google Classroom.
 
-## Final submission preparation
-
-The final submission checklist and five-minute recording plan are maintained separately:
-
-- [Final submission readiness checklist](docs/final-submission-checklist.md)
-- [Five-minute demo recording plan](docs/final-demo-script.md)
-- [S02 formula and test-vector calculations](docs/s02-test-vectors.md)
-- [Required evidence list](docs/evidence/README.md)
-- [Google Classroom fast-track evidence guide](docs/google-classroom-fast-track.md)
-- [Azure resource inventory](docs/azure-resource-inventory.md)
-- [Repository secret-audit record](docs/secret-audit.md)
-
-The two S02 expected values have been independently recalculated from the scenario formula (18°C / 90% RH = 13.82 g/m³, GOOD; 15°C / 60% RH = 7.69 g/m³, TOO DRY). This mathematical check is not a substitute for running both vectors through the deployed Azure Function and capturing the Cosmos DB results.
-
-**Submission status:** the repository structure and documentation are prepared, but the project is not yet ready to claim as fully submitted. The supplied Logic App workflow definition is committed. Remaining work includes evidence image files, deployed test-vector proof, exact Azure resource inventory details, the silent-device alert email, a working demo-video link, and a full-history secret scan. Complete those items before Google Classroom submission.
+**Submission status:** project documentation and evidence index are updated, but the project is not yet ready to claim as fully submitted. Complete the remaining runtime proof, demo video, full local secret scan and Google Classroom hand-in.
