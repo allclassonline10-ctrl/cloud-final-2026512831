@@ -9,3 +9,10 @@ node_modules/
 # Local SENSECLOUD dashboard runtime files
 .sensecloud_server.log
 .sensecloud_server.pid
+
+# Credentials and private certificates
+secrets.json
+*.key
+*.pem
+*.p12
+*.pfx
