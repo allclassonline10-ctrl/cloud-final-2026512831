@@ -32,7 +32,7 @@ This checklist follows the Cloud Computing Final Project brief. Check an item on
 - [ ] 04 — Cosmos DB Data Explorer showing an S02 document with absHumidity and status.
 - [ ] 05 — Function log stream showing processTelemetry executing.
 - [ ] 06 — Dashboard showing live data, status colour and S02 trend-arrow widget.
-- [x] 07 — Actual received Logic App email captured: `[S02] Mushroom ALERT: 48.7 C, 51 %`, device `s02-2026512831`, KST `2026-12-14 23:02:25`. Gmail displayed a sender-verification warning; inspect Show original SPF/DKIM/DMARC results before final hand-in.
+- [x] 07 — Actual received Logic App email captured: `[S02] Mushroom ALERT: 48.7 C, 51 %`, device `s02-2026512831`, KST `2026-12-14 23:02:25`. Gmail Show original checked: SPF PASS, DKIM PASS (outlook.com), DMARC FAIL. Email delivered, but sender-domain alignment remains a known issue to disclose/fix before final hand-in.
 - [ ] 08 — Actual received Azure Monitor silent-device alert email.
 - [ ] 09 — C3 history API and chart working for a selected date range.
 - [ ] 10 — Cost Management showing remaining Azure credit.
