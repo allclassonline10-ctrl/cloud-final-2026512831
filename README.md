@@ -95,18 +95,19 @@ The `getHistory` HTTP Function queries Cosmos DB for readings within a requested
 - Blob Storage container list and raw telemetry folder contents were shown in the supplied Azure Portal screenshots.
 
 **Still needs genuine evidence / final verification:**
-- Wokwi Serial Monitor screenshot showing messages sent and one persistent MQTT connection.
+- Wokwi Serial Monitor screenshot showing actual telemetry sends and connection state.
 - IoT Hub Overview or Metrics screenshot showing messages received.
 - Blob archive screenshot saved in `docs/evidence/`.
 - Function log stream screenshot showing `processTelemetry` running.
 - Dashboard screenshot showing live data, status colour and the S02 trend-arrow widget.
-- Actual Logic App alert email received (the HTTP 200 action output confirms the connector accepted the send request, but is not a screenshot of the received email).
 - Actual Azure Monitor silent-device alert email received.
 - C3 extension screenshot showing the historical date-range chart working.
 - Cost Management screenshot showing remaining credit.
-- Both professor-provided test vectors executed against the deployed Function.
+- Both professor-provided test vectors executed against the deployed Function and confirmed in Cosmos DB.
 - Exact resource tiers, regions and tags checked against the Azure Portal.
 - Demo video (maximum 5 minutes) uploaded to unlisted YouTube or Google Drive and linked below.
+
+**Already evidenced in this conversation:** a successful Logic App run (HTTP trigger and Outlook action succeeded), the received S02 alert email, and Gmail Show original results (SPF PASS, DKIM PASS, DMARC FAIL). The screenshot image files themselves still need to be added to `docs/evidence/`.
 
 **Demo video:** _Add the real share link here after uploading and testing it in a private browser window._
 
@@ -126,9 +127,9 @@ Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys,
 - [x] Add the supplied Logic App workflow definition at `logicapp/workflow-definition.json` (HTTP request trigger + Outlook email action; Event Grid filter and successful run still need separate evidence).
 - [x] Add dashboard server and macOS launch/stop scripts from the supplied dashboard package.
 - [x] Add the original `dashboard/assets/oyster-mushroom-bg.jpg` background image (verified in the repository and loaded by the running dashboard).
-- [ ] Add the 10 genuine evidence screenshots listed in `docs/evidence/README.md`.
+- [ ] Add the remaining genuine evidence screenshots listed in `docs/evidence/README.md` (the Logic App received-email evidence has been shown in chat; original image file still needs to be added).
 - [ ] Add resource inventory values, exact three resolved problems, and a working demo-video link.
-- [ ] Verify both test vectors, the email subject format, and absence of secrets in repository files and commit history.
+- [ ] Verify both test vectors against deployed Azure, verify the email subject format, and complete a full-history secret scan.
 - [ ] Submit the correctly named repository URL and required artifacts through Google Classroom.
 
 ## Final submission preparation
@@ -145,4 +146,4 @@ The final submission checklist and five-minute recording plan are maintained sep
 
 The two S02 expected values have been independently recalculated from the scenario formula (18°C / 90% RH = 13.82 g/m³, GOOD; 15°C / 60% RH = 7.69 g/m³, TOO DRY). This mathematical check is not a substitute for running both vectors through the deployed Azure Function and capturing the Cosmos DB results.
 
-**Submission status:** the repository structure and documentation are prepared, but the project is not yet ready to claim as fully submitted. The actual Logic App workflow export, genuine required evidence screenshots, deployed test-vector proof, exact Azure resource inventory details, and a working demo-video link remain outstanding. Complete those items before Google Classroom submission.
+**Submission status:** the repository structure and documentation are prepared, but the project is not yet ready to claim as fully submitted. The supplied Logic App workflow definition is committed. Remaining work includes evidence image files, deployed test-vector proof, exact Azure resource inventory details, the silent-device alert email, a working demo-video link, and a full-history secret scan. Complete those items before Google Classroom submission.
