@@ -112,7 +112,7 @@ The `getHistory` HTTP Function queries Cosmos DB for readings within a requested
 
 ## Problems encountered and solutions
 
-Only include problems that genuinely occurred and were fixed. Record the exact cause, change and proof for at least three issues before final submission. Do not invent fixes. One confirmed issue from the current evidence is that the Azure Monitor alert rule needed an update; the portal confirmed the update succeeded on 14 December 2026. Add the exact prior misconfiguration and correction after checking the alert's Activity Log.
+Only include problems that genuinely occurred and were fixed. Record the exact cause, change and proof for at least three issues before Google Classroom submission. Do not invent fixes. One confirmed issue from the current evidence is that the Azure Monitor alert rule needed an update; the portal confirmed the update succeeded on 14 December 2026. Add the exact prior misconfiguration and correction after checking the alert's Activity Log.
 
 ## Security
 
@@ -129,7 +129,7 @@ Never commit IoT Hub device keys, SAS tokens, connection strings, Function keys,
 - [ ] Add the 10 genuine evidence screenshots listed in `docs/evidence/README.md`.
 - [ ] Add resource inventory values, exact three resolved problems, and a working demo-video link.
 - [ ] Verify both test vectors, the email subject format, and absence of secrets in repository files and commit history.
-- [ ] Submit the correctly named repository URL and required artifacts through the course LMS.
+- [ ] Submit the correctly named repository URL and required artifacts through Google Classroom.
 
 ## Final submission preparation
 
@@ -142,4 +142,4 @@ The final submission checklist and five-minute recording plan are maintained sep
 
 The two S02 expected values have been independently recalculated from the scenario formula (18°C / 90% RH = 13.82 g/m³, GOOD; 15°C / 60% RH = 7.69 g/m³, TOO DRY). This mathematical check is not a substitute for running both vectors through the deployed Azure Function and capturing the Cosmos DB results.
 
-**Submission status:** the repository structure and documentation are prepared, but the project is not yet ready to claim as fully submitted. The actual Logic App workflow export, genuine required evidence screenshots, deployed test-vector proof, exact Azure resource inventory details, and a working demo-video link remain outstanding. Complete those items before LMS submission.
+**Submission status:** the repository structure and documentation are prepared, but the project is not yet ready to claim as fully submitted. The actual Logic App workflow export, genuine required evidence screenshots, deployed test-vector proof, exact Azure resource inventory details, and a working demo-video link remain outstanding. Complete those items before Google Classroom submission.
