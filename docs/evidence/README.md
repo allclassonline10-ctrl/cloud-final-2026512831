@@ -76,3 +76,20 @@ A second screenshot of the same received message was supplied. It again shows:
 - The yellow sender-warning banner from the earlier screenshot is not visible in this follow-up view.
 
 This is a clearer inbox-content capture, but the absence of the banner in this screenshot does not prove SPF/DKIM/DMARC passed. Sender authentication remains unverified until Gmail “Show original” displays the authentication results. The image itself has not been uploaded to this repository by this documentation update.
+
+## Gmail “Show original” authentication results — 14 December 2026
+
+A genuine Gmail Original message screenshot was supplied for the S02 alert email.
+
+Visible headers/summary:
+- From: `Md Nazmul Hoque <mnnazmulhoque818@gmail.com>`
+- To: `mnnazmulhoque818@gmail.com`
+- Subject: `[S02] Mushroom ALERT: 48.7 C, 51 %`
+- Created: 14 December 2026 at 23:02; delivered after 2 seconds.
+- SPF: **PASS**, evaluated with IP `2a01:111:f403:d116:0:0:0:2`.
+- DKIM: **PASS**, signing domain `outlook.com`.
+- DMARC: **FAIL**.
+
+Interpretation: SPF and DKIM authentication individually passed, but DMARC failed. The visible From domain is `gmail.com`, while the DKIM signing domain is `outlook.com`; this suggests a DMARC alignment problem. The screenshot does not show the full raw Authentication-Results/Return-Path headers, so the exact SPF alignment result cannot be independently determined from this summary alone. The email was delivered, but sender-domain authentication/alignment is not fully correct. Do not mark DMARC as passed.
+
+The screenshot itself has not been uploaded to this repository by this documentation update.
