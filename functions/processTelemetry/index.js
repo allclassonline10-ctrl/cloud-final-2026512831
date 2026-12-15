@@ -45,7 +45,7 @@ module.exports = async function (context, eventHubMessages) {
     else if (absHumidity < 18) status = "GOOD";
     else status = "SATURATED";
 
-    const humidityAlert = humidity < 80;
+    const humidityAlert = humidity < 75;
     const highTemp = temperature > 30;
     const receivedAt = new Date().toISOString();
     const readingId = validTimestamp !== null ? `${deviceId}-${validTimestamp}` : `${context.invocationId}-${i}`;
